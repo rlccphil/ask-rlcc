@@ -155,6 +155,7 @@ label.f input:focus,label.f textarea:focus,label.f select:focus{outline:3px soli
 .careblock p:last-child{margin:0!important}
 .careblock a{font-weight:700}
 .teambox{display:grid;gap:6px;justify-items:start;margin-top:12px}
+.teamform{margin-top:14px;padding:14px 16px;background:var(--sage-50);border:1px solid var(--sage-200);border-radius:16px}
 .sentnote{margin-top:12px!important;color:var(--forest);font-weight:600}
 .bsec{margin:0 0 26px}
 .bsec h2{margin:0 0 4px;font:700 22px/1.2 var(--head);color:var(--forest)}
@@ -254,21 +255,15 @@ async function call(action, data){
 
 function allTabs(){
   const t = APP_TABS.slice();
-  if (HAS_COURSE) t.push({ k:'course', label:'Course', icon:IC.course, html:courseHTML });
-  t.push({ k:'you', label:'You', icon:IC.you, html:youHTML });
   return t;
 }
 
 async function boot(){
+  /* Public app: no sign-up. Everyone goes straight to the assistant. */
   document.getElementById('demoBar').hidden = !DEMO;
-  if (HAS_COURSE) { const c = document.getElementById('courseTop'); c.hidden = false; c.href = CONFIG.COURSE_URL; c.target = '_blank'; c.rel = 'noopener'; }
   S.tab = APP_TABS[0].k;
-  if (!getSession()) { S.view = 'welcome'; return render(); }
-  S.view = 'boot'; render();
-  const r = await api('state', cred());
-  if (r.ok) { S.data = r; S.view = 'app'; }
-  else if (r.error === 'network') { S.view = 'app'; S.data = null; S.err = r.message; }
-  else { clearSession(); S.view = 'welcome'; S.err = r.error==='pending' ? '' : (r.message||''); }
+  S.data = { ok:true, member:{ name:'', email:'', isAdmin:false } };
+  S.view = 'app';
   render();
 }
 async function refresh(){ const r = await api('state', cred()); if (r.ok) { S.data = r; render(); } }
@@ -682,14 +677,13 @@ function reply(q){
 
 /* ---------- chat state ---------- */
 S.chat = []; S.lang = (function(){ try{ return localStorage.getItem('ask-rlcc.lang') || 'en-PH'; }catch(e){ return 'en-PH'; } })();
-S.admin = null;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false;
 
 function startChat(){
   if (S.chat.length) return;
   S.chat.push({ who:'bot', chips:CHIPS,
-    text: `${greeting()}, ${first(S.data.member.name)}. What do you need today? You can type it, or tap the microphone and say it.` });
+    text: `${greeting()}. What do you need today? You can type it, or tap the microphone and say it.\n\nJesus invites us to ask, seek, and knock (Matthew 7:7-8).` });
 }
 
 function who2(r){
@@ -725,8 +719,14 @@ function msgHTML(m, i){
   if (m.care || m.noMatch) {
     team = m.sent
       ? `<p class="sentnote">Sent. Thank you. Someone from our team will see this.</p>`
-      : `<div class="teambox"><button type="button" class="btn btn-ghost btn-sm" data-act="sendteam" data-id="${i}">${m.care ? 'Ask a pastor to reach out to me' : 'Send my question to our team'}</button>
-          <span class="p-note">This sends your message and your name to our team.</span></div>`;
+      : m.form
+      ? `<form class="teamform" data-form="team" data-id="${i}" novalidate>
+          <label class="f">Your name (optional)<input name="name" autocomplete="name" maxlength="80"></label>
+          <label class="f">Your email or phone number<input name="contact" autocomplete="email" maxlength="120" required></label>
+          <p class="p-note" style="margin:0 0 10px">This sends your message, name, and contact to our team so a person can reply.</p>
+          <button class="btn btn-primary btn-sm">Send</button>
+        </form>`
+      : `<div class="teambox"><button type="button" class="btn btn-ghost btn-sm" data-act="sendteam" data-id="${i}">${m.care ? 'Ask a pastor to reach out to me' : 'Send my question to our team'}</button></div>`;
   }
   return `<div class="msg bot">${paras}${m.care ? careBlock() : ''}${cards ? `<div class="rlist">${cards}</div>` : ''}${team}${chips ? `<div class="chips">${chips}</div>` : ''}</div>`;
 }
@@ -798,20 +798,13 @@ function browseHTML(){
     <p class="lead2">Courses, apps, and forms from RLCC. Choose who you are to see what fits you best.</p>
     <div class="chips" style="margin:0 0 18px">${pill('all','Everyone')}${pill('member','Members')}${pill('worker','Workers')}${pill('leader','Leaders')}</div>
     ${secs}
-    ${S.data.member.isAdmin ? adminHTML() : ''}`;
+    ${installHTML()}`;
 }
-function adminHTML(){
-  const a = S.admin;
-  if (!a) return `<section class="bsec"><h2>For our team</h2><div class="card"><p class="hint" style="margin:0">Loading…</p></div></section>`;
-  const reqs = a.requests.length ? a.requests.map(q => `<li class="item req"><div><strong>${esc(q.name)}</strong>${q.urgent ? ' <span class="who urgent">Asked for someone to reach out</span>' : ''}<br><span class="p-note">${esc(q.sent.replace('T',' ').slice(0,16))} · ${esc(q.email)}</span><p style="margin:6px 0 0">${esc(q.text)}</p></div>
-      <div class="reqbtns"><a class="btn btn-ghost btn-sm" href="mailto:${esc(q.email)}">Email</a><button class="link" data-act="donereq" data-id="${esc(q.id)}">Mark done</button></div></li>`).join('')
-    : `<li class="empty" style="margin:0">No open questions right now.</li>`;
-  const ids = Object.keys(a.opens || {}).sort((x,y) => a.opens[y] - a.opens[x]).slice(0,6);
-  const top = ids.length ? `<ol class="toplist">${ids.map(id => `<li>${esc((BYID[id]||{title:id}).title)} <span class="p-note">· ${a.opens[id]} opens</span></li>`).join('')}</ol>` : `<p class="hint" style="margin:0">No opens recorded yet.</p>`;
-  return `<section class="bsec"><h2>For our team</h2>
-    <div class="card stack"><div><strong>Questions sent to the team</strong></div><ul class="list" style="margin:0">${reqs}</ul></div>
-    <div class="card stack" style="margin-top:14px"><div><strong>Most opened in the last 30 days</strong></div>${top}</div>
-  </section>`;
+function installHTML(){
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (deferredInstall) return `<section class="bsec"><div class="card stack"><div><strong>Keep Ask RLCC close</strong><br><span class="p-note">Add it to your home screen so it opens like an app.</span></div><div><button class="btn btn-ghost btn-sm" data-act="install">Install on this device</button></div></div></section>`;
+  if (ios) return `<section class="bsec"><div class="card"><p class="hint" style="margin:0">To add Ask RLCC to your iPhone or iPad: tap Share, then Add to Home Screen.</p></div></section>`;
+  return '';
 }
 
 const WELCOME = {
@@ -841,33 +834,30 @@ async function appClick(act, el){
   else if (act === 'level') { setLevel(v); render(); }
   else if (act === 'sendteam') {
     const m = S.chat[Number(id)]; if (!m) return;
-    el.disabled = true;
-    const r = await call('sendteam', { text: m.q || '', urgent: !!m.urgent });
-    if (r.ok) { m.sent = true; render(); setTimeout(scrollEnd, 50); }
-    else { el.disabled = false; toast(r.message || 'Could not send that. Please try again.'); }
-  }
-  else if (act === 'donereq') {
-    const r = await call('doneRequest', { id });
-    if (r.ok) { S.admin.requests = S.admin.requests.filter(q => q.id !== id); render(); } else toast(r.message || 'Could not update that.');
+    m.form = true; render();
+    const f = document.querySelector('.teamform'); if (f) { f.scrollIntoView({ block:'center', behavior:'smooth' }); const i = f.elements.contact; if (i) i.focus(); }
   }
 }
 function appSubmit(f){
   if (f.dataset.form === 'ask') { ask(f.elements.q.value); const i = document.getElementById('askInput'); if (i) i.focus(); }
+  else if (f.dataset.form === 'team') sendTeam(f);
+}
+async function sendTeam(f){
+  const m = S.chat[Number(f.dataset.id)]; if (!m) return;
+  const contact = f.elements.contact.value.trim(), name = f.elements.name.value.trim();
+  if (!contact) { toast('Please add an email or phone number so we can reply.'); f.elements.contact.focus(); return; }
+  const btn = f.querySelector('button'); if (btn) btn.disabled = true;
+  const r = await call('sendteam', { text: m.q || '', urgent: !!m.urgent, name, contact });
+  if (r.ok) { m.sent = true; render(); setTimeout(scrollEnd, 50); }
+  else { if (btn) btn.disabled = false; toast(r.message || 'Could not send that. Please try again.'); }
 }
 function appChange(el){}
-async function appTabOpened(k){
-  if (k === 'browse' && S.data.member.isAdmin) {
-    const r = await call('requests', {});
-    if (r.ok) { S.admin = { requests:r.requests || [], opens:r.opens || {} }; if (S.tab === 'browse') render(); }
-  }
-}
+async function appTabOpened(k){}
 
 function appMockState(app){ return {}; }
 function appMock(b, app){
   if (b.action === 'opened') return { ok:true };
   if (b.action === 'sendteam') return { ok:true, message:'Thank you. Your message was sent to our team.' };
-  if (b.action === 'requests') return { ok:true, requests:[{ id:'r1', name:'Maria Santos', email:'maria@example.com', sent:'2026-12-05T09:30:00', text:'How do I start a Circle in my neighborhood?', urgent:false }], opens:{ circles:7, vision:5, prayer:3 } };
-  if (b.action === 'doneRequest') return { ok:true };
 }
 
 boot();
