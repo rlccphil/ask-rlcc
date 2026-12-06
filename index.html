@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask RLCC | RLCC</title>
+<meta name="description" content="Type or speak what you need, and Ask RLCC points you to the right learning resource or ministry tool, so you can take your next step with confidence.">
+<meta name="theme-color" content="#365233">
+
+<!-- Social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real Life Christian Communities">
+<meta property="og:title" content="Ask RLCC">
+<meta property="og:description" content="Type or speak what you need, and Ask RLCC points you to the right learning resource or ministry tool, so you can take your next step with confidence.">
+<meta property="og:url" content="https://rlccphil.github.io/ask-rlcc/">
+<meta property="og:image" content="https://rlccphil.github.io/ask-rlcc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real Life Christian Communities: Ask RLCC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ask RLCC">
+<meta name="twitter:description" content="Type or speak what you need, and Ask RLCC points you to the right learning resource or ministry tool, so you can take your next step with confidence.">
+<meta name="twitter:image" content="https://rlccphil.github.io/ask-rlcc/og-image.png">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ask RLCC">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --forest:#365233; --forest-deep:#243a22; --leaf:#4d7348;
+  --sage-50:#f4f7f2; --sage-100:#e6eee3; --sage-200:#cfdccb; --sage-400:#8fa98a;
+  --ink:#1c281b; --muted:#566554; --wheat:#e2b04a; --wheat-ink:#6e4a08; --danger:#9b3b2f;
+  --head:'Literata',Georgia,'Times New Roman',serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --tabh:64px; --ntabs:2;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sage-50);color:var(--ink);font:400 17px/1.55 var(--body);min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--wheat);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--sage-200);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
+.top img{height:30px;width:auto;display:block;max-width:100%}
+.top .btn{white-space:nowrap;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.2;min-height:46px}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-primary:hover{background:var(--forest-deep)}
+.btn-ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}
+.btn-ghost:hover{background:var(--sage-100)}
+.btn-sm{padding:8px 16px;min-height:38px;font-size:15px}
+.btn[disabled]{opacity:.6;cursor:default}
+.link{background:none;border:0;padding:4px 2px;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
+.link:hover{color:var(--forest)}
+
+/* welcome */
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+.welcome{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;padding-top:24px}
+.kicker{margin:0 0 12px;color:var(--muted);font-weight:600}
+.welcome h1{margin:0 0 16px;font:700 clamp(34px,5.4vw,54px)/1.08 var(--head);letter-spacing:-.01em;color:var(--forest)}
+.lead{font-size:19px;max-width:46ch;margin:0 0 20px}
+.points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sage-100);color:var(--forest);display:grid;place-items:center;margin-top:1px}
+.card{background:#fff;border:1px solid var(--sage-200);border-radius:20px;padding:26px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sage-100);border-radius:999px;padding:4px;margin-bottom:20px}
+.auth-tabs button{border:0;background:transparent;border-radius:999px;padding:10px;font-weight:600;cursor:pointer;color:var(--muted)}
+.auth-tabs button[aria-selected=true]{background:#fff;color:var(--forest);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+label.f{display:block;font-weight:600;margin:0 0 14px;font-size:15px}
+label.f input,label.f textarea,label.f select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--sage-400);border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+label.f input:focus,label.f textarea:focus,label.f select:focus{outline:3px solid var(--wheat);outline-offset:0;border-color:var(--forest)}
+.hint{color:var(--muted);font-size:15px;margin:12px 0 0}
+.err{color:var(--danger);font-size:15px;margin:0 0 12px;font-weight:600}
+.ok-box{background:var(--sage-100);border-radius:14px;padding:18px 20px}
+.ok-box h3{margin:0 0 6px;font:700 22px/1.2 var(--head);color:var(--forest)}
+.ok-box p{margin:0}
+
+/* app shell */
+.app{max-width:760px;margin:0 auto;padding:20px 20px calc(var(--tabh) + 120px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--sage-200);display:grid;grid-template-columns:repeat(var(--ntabs),1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;min-height:var(--tabh)}
+.tabs button[aria-current=page]{color:var(--forest)}
+.tabs button[aria-current=page] svg{stroke-width:2.4}
+.h1{margin:6px 0 4px;font:700 28px/1.2 var(--head);color:var(--forest)}
+.lead2{margin:0 0 14px;color:var(--muted)}
+.stack{display:grid;gap:14px}
+.row-b{display:flex;gap:10px;flex-wrap:wrap}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:22px;height:22px;margin-top:2px;accent-color:var(--forest)}
+.p-note{display:block;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.helpline{margin:18px 0 0;color:var(--muted);font-size:15px}
+.empty{background:#fff;border:2px dashed var(--sage-400);border-radius:16px;padding:18px;color:var(--muted);margin:0 0 18px}
+.list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--sage-200);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item span{overflow-wrap:anywhere}
+.addbar{background:var(--sage-100);border-radius:16px;padding:16px;display:grid;gap:10px}
+.addbar input{width:100%;padding:12px 14px;border:1.5px solid var(--sage-400);border-radius:10px;background:#fff;font-size:17px}
+.only-wide{display:none}
+@media (min-width:900px){.only-wide{display:inline-flex}}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:60;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.demo{background:var(--wheat);color:#3a2704;text-align:center;padding:6px 12px;font-size:14px;font-weight:600}
+
+@media (max-width:860px){.welcome{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.top .long{display:none}.top-in{padding:10px 14px}}
+@media (min-width:720px){
+  .tabs{position:static;border:0;background:none;max-width:760px;margin:0 auto;padding:12px 20px 0;display:flex;gap:6px}
+  .tabs button{flex-direction:row;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-size:15px}
+  .tabs button[aria-current=page]{background:var(--sage-100)}
+  .app{padding-bottom:140px}
+  #toast{bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== APP STYLES (add this app's own CSS below) ===== */
+/* chat */
+.thread{display:grid;gap:12px;padding-top:6px}
+.msg{max-width:92%;border-radius:20px;padding:12px 16px;scroll-margin-top:70px;scroll-margin-bottom:190px}
+.msg p{margin:0 0 8px}
+.msg p:last-child{margin-bottom:0}
+.msg.me{justify-self:end;background:var(--forest);color:#fff;border-bottom-right-radius:6px}
+.msg.bot{justify-self:start;background:#fff;border:1px solid var(--sage-200);border-bottom-left-radius:6px;width:100%;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--sage-400);background:#fff;color:var(--forest);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer;min-height:40px}
+.chip:hover{background:var(--sage-100)}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.rlist{display:grid;gap:12px;margin-top:12px}
+.rcard{background:var(--sage-50);border:1px solid var(--sage-200);border-radius:16px;padding:14px 16px}
+.rcard h3{margin:6px 0 4px;font:700 19px/1.25 var(--head);color:var(--forest)}
+.rcard p{margin:0 0 12px!important;color:var(--ink);font-size:16px}
+.rtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kind{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.who{font-size:12px;font-weight:700;background:var(--sage-100);color:var(--forest);border-radius:999px;padding:2px 10px}
+.who.urgent{background:var(--wheat);color:var(--wheat-ink)}
+.soon{display:inline-block;font-size:15px;color:var(--muted);font-weight:600}
+.careblock{background:var(--sage-100);border-radius:14px;padding:12px 16px;margin:10px 0 0}
+.careblock p{margin:0 0 8px!important}
+.careblock p:last-child{margin:0!important}
+.careblock a{font-weight:700}
+.teambox{display:grid;gap:6px;justify-items:start;margin-top:12px}
+.sentnote{margin-top:12px!important;color:var(--forest);font-weight:600}
+.bsec{margin:0 0 26px}
+.bsec h2{margin:0 0 4px;font:700 22px/1.2 var(--head);color:var(--forest)}
+.req{align-items:flex-start}
+.reqbtns{display:grid;gap:4px;justify-items:end;flex:none}
+.toplist{margin:0;padding-left:22px}
+.toplist .p-note{display:inline}
+
+/* composer */
+.composer{position:fixed;left:0;right:0;z-index:25;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--sage-200);padding:10px 14px 8px}
+.comp-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.comp-in input{flex:1;min-width:0;padding:12px 16px;border:1.5px solid var(--sage-400);border-radius:999px;background:#fff;font-size:17px}
+.comp-in input:focus{outline:3px solid var(--wheat);outline-offset:0;border-color:var(--forest)}
+.micbtn,.sendbtn{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center}
+.micbtn{background:var(--sage-100);color:var(--forest)}
+.micbtn.live{background:var(--danger);color:#fff;animation:pulse 1.2s infinite}
+.sendbtn{background:var(--forest);color:#fff}
+.langrow{max-width:760px;margin:2px auto 0;text-align:center}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(155,59,47,.18)}}
+@media (min-width:720px){.composer{bottom:0}#nav{position:sticky;top:51px;z-index:19;background:var(--sage-50)}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a href="./" aria-label="Real Life Christian Communities, Ask RLCC home"><img src="logo-green.png" alt="Real Life Christian Communities" width="270" height="30"></a>
+    <a class="btn btn-ghost btn-sm" id="courseTop" href="#" hidden><span><span class="long">Open the </span>course</span></a>
+  </div>
+</header>
+<div id="demoBar" class="demo" hidden>Preview mode: nothing is saved to a server. Log in with any email and the passcode 123456.</div>
+
+<div id="nav"></div>
+<main id="app" aria-live="polite"><div class="loading">Loading…</div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     RLCC CHATBOT: paste the chatbot embed code just below this line.
+     It floats over the app so people can write to Pastor Bong.
+     ============================================================ -->
+
+<!-- ================= END CHATBOT ================= -->
+
+<script>
+/* ===================== CONFIG ===================== */
+const CONFIG = {
+  API: 'https://script.google.com/macros/s/AKfycbzF1m364OG2Zos7A4Nj8ZatJyuer1keYJOhEghDCb2TdrzIsJwGh9KszEIWAwtviXo6lQ/exec',   // the Web app /exec URL from Apps Script
+  COURSE_URL: '',             // leave empty when the app has no related course
+};
+const DEMO = CONFIG.API.indexOf('PASTE_') === 0;
+const HAS_COURSE = !!CONFIG.COURSE_URL;
+
+/* ===================== ICONS ===================== */
+const svg = (p, s=24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  home: svg('<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>', 22),
+  course: svg('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>', 22),
+  you: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>', 22),
+  check: svg('<path d="M20 6 9 17l-5-5"/>', 16),
+};
+
+/* ===================== CORE (rarely changes) ===================== */
+const S = { view:'boot', authTab:'signup', tab:'', data:null, busy:false, err:'', info:'', focus:'' };
+const $app = document.getElementById('app'), $nav = document.getElementById('nav'), $toast = document.getElementById('toast');
+let deferredInstall = null;
+
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first = n => String(n||'').trim().split(/\s+/)[0] || 'friend';
+const greeting = () => { const h = new Date().getHours(); return h<12?'Good morning':h<18?'Good afternoon':'Good evening'; };
+
+function getSession(){ try{ return JSON.parse(localStorage.getItem('hw.session.ask-rlcc')||'null'); }catch(e){ return null; } }
+function setSession(v){ try{ localStorage.setItem('hw.session.ask-rlcc', JSON.stringify(v)); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem('hw.session.ask-rlcc'); }catch(e){} }
+function cred(){ const s = getSession() || {}; return { email:s.email, passcode:s.passcode }; }
+
+let toastT;
+function toast(msg){ $toast.textContent = msg; $toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>$toast.classList.remove('show'), 2600); }
+
+/* The route name is applied last so a payload field can never overwrite it. */
+async function api(action, data){
+  const body = Object.assign({}, data || {}, { action });
+  if (DEMO) return mock(body);
+  try{
+    const res = await fetch(CONFIG.API, { method:'POST', body: JSON.stringify(body), redirect:'follow' });
+    return await res.json();
+  }catch(e){
+    return { ok:false, error:'network', message:'We could not reach the server. Check your connection and try again.' };
+  }
+}
+/* Call an authenticated action. Returns the response; when it carries a full state, adopt it. */
+async function call(action, data){
+  const r = await api(action, Object.assign(cred(), data || {}));
+  if (r.ok && r.member) S.data = r;
+  return r;
+}
+
+function allTabs(){
+  const t = APP_TABS.slice();
+  if (HAS_COURSE) t.push({ k:'course', label:'Course', icon:IC.course, html:courseHTML });
+  t.push({ k:'you', label:'You', icon:IC.you, html:youHTML });
+  return t;
+}
+
+async function boot(){
+  document.getElementById('demoBar').hidden = !DEMO;
+  if (HAS_COURSE) { const c = document.getElementById('courseTop'); c.hidden = false; c.href = CONFIG.COURSE_URL; c.target = '_blank'; c.rel = 'noopener'; }
+  S.tab = APP_TABS[0].k;
+  if (!getSession()) { S.view = 'welcome'; return render(); }
+  S.view = 'boot'; render();
+  const r = await api('state', cred());
+  if (r.ok) { S.data = r; S.view = 'app'; }
+  else if (r.error === 'network') { S.view = 'app'; S.data = null; S.err = r.message; }
+  else { clearSession(); S.view = 'welcome'; S.err = r.error==='pending' ? '' : (r.message||''); }
+  render();
+}
+async function refresh(){ const r = await api('state', cred()); if (r.ok) { S.data = r; render(); } }
+
+async function doSignup(name, email){
+  S.busy = true; S.err = ''; render();
+  const r = await api('signup', { name, email });
+  S.busy = false;
+  if (r.ok && r.status === 'pending') { S.view = 'pending'; S.pendingEmail = email; }
+  else if (r.ok) { S.authTab = 'login'; S.info = r.message || ''; }
+  else S.err = r.message || 'Something went wrong. Please try again.';
+  render();
+}
+async function doLogin(email, passcode){
+  S.busy = true; S.err = ''; S.info = ''; render();
+  const r = await api('login', { email, passcode });
+  S.busy = false;
+  if (r.ok) { setSession({ email: email.trim().toLowerCase(), passcode: passcode.trim() }); S.data = r; S.view = 'app'; S.tab = APP_TABS[0].k; }
+  else S.err = r.message || 'Could not log in. Please try again.';
+  render();
+}
+async function doResend(email){
+  if (!email) { S.err = 'Type your email first, then ask for the passcode again.'; return render(); }
+  const r = await api('resend', { email });
+  S.err = ''; S.info = r.message || 'If that email is approved, we have sent the passcode.'; render();
+}
+function logout(){ clearSession(); S.data = null; S.view = 'welcome'; S.authTab = 'login'; S.info = ''; S.err = ''; render(); window.scrollTo(0,0); }
+async function setOptIn(on){
+  S.data.member.emailOptIn = on;
+  const r = await api('setPrefs', Object.assign(cred(), { emailOptIn:on }));
+  toast(r.ok ? (on ? 'Emails are on' : 'Emails are off') : 'Could not save that setting');
+}
+function openCourse(side){
+  const url = CONFIG.COURSE_URL; if (!url) return;
+  if (side && window.innerWidth >= 900) {
+    const w = Math.floor(screen.availWidth/2), h = screen.availHeight;
+    const win = window.open(url, 'appCourse', `popup=yes,width=${w},height=${h},left=${w},top=0`);
+    if (win) { toast('Snap this window to the left half of your screen to read side by side.'); return; }
+  }
+  window.open(url, '_blank', 'noopener');
+}
+
+/* ---------- render ---------- */
+function render(){
+  if (S.view === 'boot') { $nav.innerHTML=''; $app.innerHTML = '<div class="loading">Loading…</div>'; return; }
+  if (S.view === 'welcome') { $nav.innerHTML=''; $app.innerHTML = welcomeHTML(); return; }
+  if (S.view === 'pending') { $nav.innerHTML=''; $app.innerHTML = pendingHTML(); return; }
+  if (!S.data) { $nav.innerHTML=''; $app.innerHTML = `<div class="app"><div class="card"><p class="err">${esc(S.err)}</p><button class="btn btn-primary" data-act="retry">Try again</button></div></div>`; return; }
+  const tabs = allTabs();
+  document.documentElement.style.setProperty('--ntabs', tabs.length);
+  $nav.innerHTML = `<nav class="tabs" aria-label="Main">${tabs.map(t=>`<button data-act="tab" data-v="${t.k}" ${S.tab===t.k?'aria-current="page"':''}>${t.icon}<span>${esc(t.label)}</span></button>`).join('')}</nav>`;
+  const cur = tabs.find(t=>t.k===S.tab) || tabs[0];
+  $app.innerHTML = `<div class="app">${cur.html()}</div>`;
+  if (S.focus) { const i = $app.querySelector(S.focus); S.focus = ''; if (i) i.focus(); }
+}
+
+function welcomeHTML(){
+  const signup = S.authTab === 'signup';
+  return `<div class="wrap"><div class="welcome">
+    <section class="intro" aria-labelledby="t">
+      ${WELCOME.kicker ? `<p class="kicker">${esc(WELCOME.kicker)}</p>` : ''}
+      <h1 id="t">${esc(WELCOME.headline)}</h1>
+      <p class="lead">${esc(WELCOME.lead)}</p>
+      ${WELCOME.points.length ? `<ul class="points">${WELCOME.points.map(p=>`<li><span class="tick">${IC.check}</span><span>${esc(p)}</span></li>`).join('')}</ul>` : ''}
+      ${HAS_COURSE ? `<button class="btn btn-ghost" data-act="course">Take the course alongside the app</button>` : ''}
+    </section>
+    <section class="auth card" aria-label="Request access or log in">
+      <div class="auth-tabs" role="tablist">
+        <button role="tab" aria-selected="${signup}" data-act="authtab" data-v="signup">Request access</button>
+        <button role="tab" aria-selected="${!signup}" data-act="authtab" data-v="login">Log in</button>
+      </div>
+      ${S.err ? `<p class="err" role="alert">${esc(S.err)}</p>` : ''}
+      ${S.info ? `<p class="ok-box" style="margin-bottom:14px">${esc(S.info)}</p>` : ''}
+      ${signup ? `
+      <form data-form="signup" novalidate>
+        <label class="f">Your name<input name="name" autocomplete="name" required></label>
+        <label class="f">Your email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <button class="btn btn-primary" style="width:100%" ${S.busy?'disabled':''}>${S.busy?'Sending…':'Request access'}</button>
+        <p class="hint">${esc(WELCOME.approvalNote)}</p>
+      </form>` : `
+      <form data-form="login" novalidate>
+        <label class="f">Your email<input name="email" type="email" autocomplete="email" inputmode="email" required value="${esc((getSession()||{}).email||'')}"></label>
+        <label class="f">Passcode<input name="passcode" inputmode="numeric" autocomplete="one-time-code" required></label>
+        <button class="btn btn-primary" style="width:100%" ${S.busy?'disabled':''}>${S.busy?'Checking…':'Log in'}</button>
+        <p class="hint"><button type="button" class="link" data-act="resend">Email me my passcode again</button></p>
+      </form>`}
+    </section>
+  </div></div>`;
+}
+
+function pendingHTML(){
+  return `<div class="wrap" style="max-width:620px"><div class="card ok-box" style="padding:28px">
+    <h3>Request received</h3>
+    <p style="margin-bottom:18px">Thank you. Your request will be reviewed, and your passcode will be emailed to <strong>${esc(S.pendingEmail||'you')}</strong> once it is approved.</p>
+    <div class="row-b">${HAS_COURSE ? `<button class="btn btn-primary" data-act="course">Open the course</button>` : ''}<button class="btn btn-ghost" data-act="backwelcome">Back</button></div>
+  </div></div>`;
+}
+
+function courseHTML(){
+  return `<h1 class="h1">The course</h1>
+    <div class="card stack">
+      <p style="margin:0">${esc(COURSE_BLURB)}</p>
+      <div class="row-b"><button class="btn btn-primary" data-act="course">Open the course</button><button class="btn btn-ghost only-wide" data-act="coursesplit">Open beside this app</button></div>
+      <p class="hint" style="margin:0">On a computer, “beside this app” opens the course in a half-width window so you can read and respond at the same time.</p>
+    </div>`;
+}
+
+function youHTML(){
+  const m = S.data.member, ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<h1 class="h1">You</h1>
+    <div class="card stack">
+      <div><strong>${esc(m.name)}</strong><br><span class="p-note">${esc(m.email)}</span></div>
+      <label class="toggle"><input type="checkbox" data-act-input="optin" ${m.emailOptIn?'checked':''}><span><strong>Emails from this app</strong><br><span class="p-note">Reminders and encouragement, if this app sends any.</span></span></label>
+      ${deferredInstall ? `<div><button class="btn btn-ghost btn-sm" data-act="install">Install on this device</button></div>` : (ios ? `<p class="hint" style="margin:0">To install on iPhone or iPad: tap Share, then Add to Home Screen.</p>` : '')}
+      <div><button class="btn btn-ghost btn-sm" data-act="logout">Log out</button></div>
+    </div>
+    <p class="helpline">Need help or have a challenge? Use the chat button to write to Pastor Bong.</p>`;
+}
+
+/* ---------- events ---------- */
+$app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a==='authtab') { S.authTab = v; S.err=''; S.info=''; render(); }
+  else if (a==='course') openCourse(false);
+  else if (a==='coursesplit') openCourse(true);
+  else if (a==='backwelcome') { S.view='welcome'; render(); }
+  else if (a==='resend') { doResend(b.closest('form').elements.email.value.trim()); }
+  else if (a==='logout') logout();
+  else if (a==='retry') boot();
+  else if (a==='install' && deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.finally(()=>{ deferredInstall=null; render(); }); }
+  else appClick(a, b);
+});
+$nav.addEventListener('click', e => {
+  const b = e.target.closest('[data-act=tab]'); if (!b) return;
+  S.tab = b.dataset.v; render(); window.scrollTo(0,0);
+  if (typeof appTabOpened === 'function') appTabOpened(S.tab);
+});
+$app.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, t = f.dataset.form;
+  if (t==='signup') { const n = f.elements.name.value.trim(), m = f.elements.email.value.trim(); if (!n || !m) { S.err='Please enter your name and email.'; return render(); } doSignup(n, m); }
+  else if (t==='login') { const m = f.elements.email.value.trim(), p = f.elements.passcode.value.trim(); if (!m || !p) { S.err='Please enter your email and passcode.'; return render(); } doLogin(m, p); }
+  else appSubmit(f);
+});
+$app.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.actInput==='optin') setOptIn(t.checked);
+  else appChange(t);
+});
+
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (S.view==='app' && S.tab==='you') render(); });
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+/* ---------- preview mode (no server): core actions + the app's own mock ---------- */
+function mock(b){
+  const key = 'app.demo.ask-rlcc';
+  let db; try{ db = JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
+  db = db || { name:'Friend', opt:true, app:{} };
+  const save = () => { try{ localStorage.setItem(key, JSON.stringify(db)); }catch(e){} };
+  const state = email => Object.assign({ ok:true, member:{ name:db.name, email:email||'demo@example.com', role:'member', isAdmin:false, emailOptIn:db.opt } }, appMockState(db.app));
+  return new Promise(res => setTimeout(() => {
+    switch(b.action){
+      case 'signup': return res({ ok:true, status:'pending' });
+      case 'resend': return res({ ok:true, message:'If that email is approved, we have sent the passcode to it.' });
+      case 'login': case 'state':
+        if (String(b.passcode)!=='123456') return res({ ok:false, error:'auth', message:'That email and passcode do not match.' });
+        if (b.action==='login' && b.email && db.name==='Friend') { db.name = (b.email.split('@')[0]||'Friend').replace(/^./,c=>c.toUpperCase()); save(); }
+        return res(state(b.email));
+      case 'setPrefs': db.opt = !!b.emailOptIn; save(); return res({ ok:true });
+    }
+    const r = appMock(b, db.app);
+    save();
+    res(r === undefined ? { ok:false, error:'unknown_action' } : (r.ok && r.stateChanged ? state(b.email) : r));
+  }, 120));
+}
+
+/* ===================== APP: Ask RLCC ===================== */
+
+Object.assign(IC, {
+  ask: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', 22),
+  browse: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>', 22),
+  mic: svg('<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/>', 22),
+  send: svg('<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', 20),
+  ext: svg('<path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>', 16),
+});
+
+/* ---------------------------------------------------------------
+   THE CATALOG  (edit this list to add, change, or remove resources)
+   id     short unique name, no spaces
+   title  what people see
+   kind   Course, App, or Form
+   cat    start | learn | connect | care | lead | plan
+   who    ALL, WL (workers and leaders), or L (leaders)
+   desc   one plain sentence on what it is for
+   tags   words and phrases people might type, in English or Filipino
+   url    the link; leave '' if the link is not ready (it shows "Link coming soon")
+   --------------------------------------------------------------- */
+const ALL = ['member','worker','leader'], WL = ['worker','leader'], L = ['leader'];
+const CATS = [
+  { k:'start',   label:'New here' },
+  { k:'learn',   label:'Learn and grow' },
+  { k:'connect', label:'Connect and pray' },
+  { k:'care',    label:'Care and coaching' },
+  { k:'lead',    label:'Serve and lead' },
+  { k:'plan',    label:'Plan and report' },
+];
+const CATALOG = [
+  { id:'vision', title:'Vision Seminar', kind:'Course', cat:'start', who:ALL, p:1,
+    desc:'A short seminar about who we are, what we believe, and how to belong to RLCC. A good first step if you are new.',
+    tags:['new','new here','first time','visitor','welcome','join','join rlcc','member','membership','become a member','belong','vision','seminar','about rlcc','who we are','what we believe','start','bago','sumali','paano ako sasali','paano maging member','maging member','sumali sa rlcc','sumali sa church','sasali sa rlcc','sasali sa church','how to join','join the church','join our church'],
+    url:'https://share.minicoursegenerator.com/category/VisionSeminar-1/b925a114-f607-4d20-b8a3-099446397595' },
+  { id:'nextstep', title:'RLCC Next Step', kind:'App', cat:'start', who:ALL, p:0,
+    desc:'A short assessment that helps you see where you are in your spiritual journey and what your next step could be.',
+    tags:['next step','assessment','spiritual journey','where am i','where am i spiritually','spiritual growth','my faith','evaluate my faith','check my growth'],
+    url:'' },
+  { id:'circles', title:'Circles', kind:'App', cat:'connect', who:ALL, p:1,
+    desc:'Ask to join a Circle, register a new one, take attendance, and read the daily study.',
+    tags:['circle','circles','small group','join a circle','find a circle','start a circle','group','bible study','fellowship','community','attendance','daily study','todays study','verse of the day','lectionary','cell group','grupo'],
+    url:'https://rlccphil.github.io/circles/' },
+  { id:'prayer', title:'Uplift Prayer Ministry', kind:'App', cat:'connect', who:ALL, p:1,
+    desc:'Share a prayer request and let our prayer team lift it up to God.',
+    tags:['prayer','prayer request','need prayer','pray for me','pray for','prayer team','intercession','intercede','dasal','magdasal','ipagdasal','ipanalangin','panalangin','uplift'],
+    url:'https://rlccphil.github.io/prayer/' },
+  { id:'hub', title:'RLCC Learning Hub', kind:'Course', cat:'learn', who:ALL, p:1,
+    desc:'All our online courses in one place. Learn at your own pace, then talk it over with someone.',
+    tags:['course','courses','learn','learning','study','class','classes','lesson','lessons','online course','hub','learning hub','equip','equipping','teach me','matuto','aral','pag aaral','kurso'],
+    url:'https://hub.rlcc.ph' },
+  { id:'nine', title:'Nine Practices of a Disciple', kind:'App', cat:'learn', who:ALL, p:1,
+    desc:'Short lessons on nine habits that help us follow Jesus, with quizzes and a group board.',
+    tags:['practices','nine practices','habits','spiritual habits','spiritual disciplines','disciplines','sabbath','scripture','bible reading','simplicity','hospitality','peacemaking','generosity','fasting','witness','disciple','follow jesus','grow','spiritual growth','devotion','quiet time'],
+    url:'https://rlccphil.github.io/nine-practices/' },
+  { id:'harvest', title:'Be a Harvest Worker', kind:'Course', cat:'learn', who:ALL, p:1,
+    desc:'A course on four simple steps for helping others come to know Jesus: pray, care, help, and multiply.',
+    tags:['harvest','harvest worker','evangelism','evangelize','share the gospel','share my faith','tell others about jesus','reach','reach out','reach friends','invite friends','invite','friends','family','non christian','unbelievers','outreach','pray care help multiply','mag evangelize','magbahagi','kaibigan'],
+    url:'https://hub.rlcc.ph/harvest-workers-85574657' },
+  { id:'journal', title:'Mindful Journal', kind:'App', cat:'learn', who:ALL, p:0,
+    desc:'A quiet place to reflect, and to write or speak your thoughts before God.',
+    tags:['journal','journaling','diary','reflect','reflection','write my thoughts','voice journal','mindful','quiet','isulat','magnilay'],
+    url:'https://voice-first-ai-journ-pukp.bolt.host/' },
+  { id:'soulclinic', title:'Soul Clinic', kind:'App', cat:'care', who:ALL, p:1,
+    desc:'Share what you are going through and we will connect you with someone who can walk with you in spiritual direction or coaching.',
+    tags:['tired','burnout','burned out','weary','exhausted','stuck','struggle','struggling','overwhelmed','stress','stressed','anxious','anxiety','worried','discouraged','sad','lonely','heavy','hurting','spiritual direction','coaching','coach','counsel','counseling','talk to someone','need someone to talk to','someone to talk to','need help','soul care','pagod','hirap','nahihirapan','malungkot','kausap','makausap','kailangan ko ng kausap','kailangan ko ng tulong','tulong po','problema'],
+    url:'https://rlccphil.github.io/soul-clinic/' },
+  { id:'carelog', title:'Personal Care Log', kind:'App', cat:'care', who:WL, p:0,
+    desc:'A simple log for the times you mentor, coach, or encourage someone, so you can follow up well.',
+    tags:['log','record','care log','personal care log','mentoring','mentor','coaching','discipling','follow up','who i helped','record my meeting','track','session','spiritual direction log'],
+    url:'https://rlccphil.github.io/personal-care-log' },
+  { id:'shepherding', title:'The Heart and Art of Shepherding', kind:'Course', cat:'lead', who:WL, p:1,
+    desc:'Learn how to care for people the way Jesus does.',
+    tags:['shepherd','shepherding','care for people','caring for people','pastoral','pastoral care','care for my group','visit','visiting','counseling skills','oversee','flock','how to care','paano mag alaga','alagaan'],
+    url:'https://shepherding-ministry-bkvk.bolt.host/' },
+  { id:'calling', title:'Discovering My Ministry Calling', kind:'App', cat:'lead', who:ALL, p:1,
+    desc:'Explore your gifts and passions and see where God may be inviting you to serve.',
+    tags:['calling','ministry calling','my calling','gifts','spiritual gifts','talent','talents','passion','purpose','where to serve','how to serve','serve','serving','volunteer','want to serve','get involved','ministry','deployment','maglingkod','paglilingkod','paano maglingkod','gusto kong maglingkod','lingkod'],
+    url:'https://rlccphil.github.io/ministry-deployment/' },
+  { id:'multiply', title:'Leadership Multiplication', kind:'App', cat:'lead', who:WL, p:1,
+    desc:'Learn how to help someone grow into a leader, following Paul\u2019s words to Timothy in 2 Timothy 2:1-2.',
+    tags:['multiply','multiplication','reproduce','reproduce myself','apprentice','apprenticeship','raise leaders','train leaders','develop leaders','disciple others','disciple someone','how to disciple','disciple makers','make disciples','ready','ferguson','successor','pass it on','leaders'],
+    url:'https://rlccphil.github.io/leadership-multiplication/' },
+  { id:'circletrain', title:'Circle Group Leaders Training', kind:'Course', cat:'lead', who:WL, p:1,
+    desc:'Training for leading a Circle: how to start it, guide it, and care for the people in it.',
+    tags:['circle leader','circle leaders','lead a circle','circle training','circle group leader','circle group leaders training','small group leader','facilitate','facilitator','leader training','training','train'],
+    url:'https://circle-group-leader-40cg.bolt.host/' },
+  { id:'ministrytrain', title:'Ministry Team Leaders Training', kind:'Course', cat:'lead', who:L, p:1,
+    desc:'Training for leading a ministry team and the volunteers who serve in it.',
+    tags:['ministry team','ministry team leader','ministry leader','team leader','lead a ministry','lead a team','volunteers','coordinator','ministry training','leader training','training','train'],
+    url:'https://ministry-team-leader-l82p.bolt.host/' },
+  { id:'mission5m', title:'Fulfill our Mission (5M)', kind:'App', cat:'lead', who:ALL, p:1,
+    desc:'A guided journey that brings together check-in, care, learning, and planning, so you keep growing and help others grow.',
+    tags:['5m','fulfill our mission','mission','journey','pathway','reach core lead','check in','daily check in','rpms','christ stages','soul health','flywheel'],
+    url:'' },
+  { id:'wise', title:'Wise Planning', kind:'App', cat:'plan', who:ALL, p:1,
+    desc:'Plan your week and care for your time and energy, based on Ephesians 5:15-20.',
+    tags:['plan','planning','plan my week','weekly plan','schedule','time','manage time','time management','energy','busy','balance','rest','priorities','wise','wise time','wise planning','oras','magplano','plano','abala'],
+    url:'https://rlccphil.github.io/wise-planning/' },
+  { id:'reports', title:'Reports', kind:'Form', cat:'plan', who:WL, p:1,
+    desc:'Where interns and leaders send in their reports, through Church Center.',
+    tags:['report','reports','submit report','submit my report','monthly report','intern report','intern reports','weekly report','church center','form','ulat','magsumite','mag report'],
+    url:'https://rlccphil.churchcenter.com/pages/intern-reports' },
+  { id:'scoreboard', title:'Church Health Scoreboard', kind:'App', cat:'plan', who:L, p:0,
+    desc:'Leaders enter their monthly numbers for a community or ministry and see how it is growing.',
+    tags:['church health','scoreboard','health scoreboard','monthly numbers','numbers','community report','ministry report','growth','growing','evaluate','evaluation','leader report','monthly leader report'],
+    url:'' },
+  { id:'processing', title:'Processing Sessions Report', kind:'Form', cat:'plan', who:L, p:0,
+    desc:'Facilitators report the sessions where learners talk over what they studied in a course.',
+    tags:['processing','processing session','processing sessions','facilitator','facilitator report','session report','flipped classroom','report a session'],
+    url:'' },
+  { id:'promote', title:'Promote Planner', kind:'App', cat:'plan', who:L, p:0,
+    desc:'Make a simple marketing plan and a sign-up page for an event, a resource, or a service.',
+    tags:['promote','promotion','marketing','marketing plan','advertise','publicize','poster','event','invite people to an event','landing page','sign up page','registration page','social media','social media posts','announce'],
+    url:'https://rlccphil.github.io/marketing-plan/' },
+  { id:'careformation', title:'Pastoral Care and Formation', kind:'App', cat:'plan', who:L, p:0,
+    desc:'A dashboard for pastors and leaders to see how people are being cared for and formed.',
+    tags:['pastoral care','care and formation','formation','care dashboard','pastoral dashboard','pastoral care and formation','care report'],
+    url:'https://rlccphil.github.io/care-formation/' },
+];
+const BYID = {}; CATALOG.forEach(r => BYID[r.id] = r);
+
+/* ---------------------------------------------------------------
+   KEYWORD MATCHING  (no AI service: words are cleaned, grouped by
+   meaning, and scored against each resource)
+   --------------------------------------------------------------- */
+const STOP = new Set(('a an the i me my we our you your to of and or for in on at is are am be do does can could would should will how what where when who why which want need like find get got give show tell please there here this that it its with about some any just really very so if as by from into out up have has had church rlcc ' +
+  'ako ang ng sa ko mo na at ay para gusto kailangan paano saan ano po ba yung ung mga ito iyon yan naman din rin lang lamang may mayroon pa si ni kay kami kayo tayo namin natin ninyo nyo niyo mag nang').split(' '));
+
+/* words that mean the same thing to us (first word is the group name) */
+const GROUPS = [
+  ['pray','prayer','prayers','dasal','magdasal','ipagdasal','ipanalangin','panalangin','intercede','intercession'],
+  ['learn','study','class','lesson','course','kurso','aral','matuto','aaral','teach'],
+  ['serve','volunteer','maglingkod','paglilingkod','lingkod','serving'],
+  ['counsel','coaching','coach','counseling','counselor','kausap','makausap','usap','talk','listen'],
+  ['weary','tired','burnout','burned','burnt','exhausted','pagod','hirap','nahihirapan','struggle','struggling','overwhelmed','stress','stressed','anxious','anxiety','worried','discouraged','sad','lonely','malungkot','depressed'],
+  ['new','bago','visitor','welcome','first'],
+  ['join','sumali','sasali','sali','pagsali','makasali','member','membership','belong'],
+  ['report','ulat','submit','monthly','magsumite'],
+  ['plan','planning','schedule','oras','busy','abala','magplano','plano','balance','priorities','energy'],
+  ['circle','circles','group','groups','small','fellowship','community','cell','grupo'],
+  ['journal','journaling','diary','reflect','reflection','magnilay','isulat'],
+  ['lead','leader','leaders','leadership','leading','lider'],
+  ['disciple','discipling','discipleship','mentor','mentoring'],
+  ['multiply','multiplication','reproduce','apprentice','apprenticeship'],
+  ['witness','evangelism','evangelize','gospel','outreach','invite','friends','kaibigan','unbelievers','magbahagi'],
+  ['calling','gifts','gift','talent','talents','passion','purpose'],
+  ['shepherd','shepherding','pastoral','flock','alagaan'],
+  ['promote','promotion','marketing','advertise','publicize','poster','announce'],
+  ['help','tulong','tulungan'],
+];
+const SYN = {}; GROUPS.forEach(g => g.forEach(w => SYN[w] = g[0]));
+
+function stem(w){
+  if (w.length > 4 && w.endsWith('ies')) return w.slice(0,-3) + 'y';
+  if (w.length > 5 && w.endsWith('ing')) return w.slice(0,-3);
+  if (w.length > 4 && w.endsWith('ed')) return w.slice(0,-2);
+  if (w.length > 4 && /(sses|xes|zes|ches|shes)$/.test(w)) return w.slice(0,-2);
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0,-1);
+  return w;
+}
+function canon(w){ if (SYN[w]) return SYN[w]; const s = stem(w); return SYN[s] || s; }
+function norm(s){ return String(s||'').toLowerCase().replace(/[\u2019']/g,'').replace(/[^a-z0-9\u00f1\s]/g,' ').replace(/\s+/g,' ').trim(); }
+function toks(s){ return norm(s).split(' ').filter(w => w && !STOP.has(w)).map(canon); }
+
+/* prepare each resource once */
+CATALOG.forEach(r => {
+  r._title = new Set(toks(r.title));
+  r._tag = new Set(); r._tagp = new Set();
+  r.tags.forEach(t => { const multi = norm(t).indexOf(' ') > 0; toks(t).forEach(w => (multi ? r._tagp : r._tag).add(w)); });
+  r._tags = new Set(r.tags.map(norm));
+  r._desc = new Set(toks(r.desc));
+  r._titleNorm = norm(r.title);
+  r._phrases = r.tags.map(norm).filter(t => t.indexOf(' ') > 0);
+});
+
+function level(){ try{ return localStorage.getItem('ask-rlcc.level') || 'all'; }catch(e){ return 'all'; } }
+function setLevel(v){ try{ localStorage.setItem('ask-rlcc.level', v); }catch(e){} }
+
+function rank(q){
+  const qn = ' ' + norm(q) + ' ', qt = Array.from(new Set(toks(q))), lv = level();
+  const out = CATALOG.map(r => {
+    let s = 0;
+    qt.forEach(t => {
+      if (r._title.has(t)) s += 3;
+      else if (r._tag.has(t)) s += 2;
+      else if (r._tagp.has(t)) s += 1;
+      else if (r._desc.has(t)) s += 0.7;
+      else if (t.length >= 4) {
+        let hit = false;
+        r._title.forEach(w => { if (w.indexOf(t) === 0 || t.indexOf(w) === 0 && w.length >= 4) hit = true; });
+        r._tag.forEach(w => { if (w.indexOf(t) === 0 || t.indexOf(w) === 0 && w.length >= 4) hit = true; });
+        r._tagp.forEach(w => { if (w.indexOf(t) === 0 || t.indexOf(w) === 0 && w.length >= 4) hit = true; });
+        if (hit) s += 1;
+      }
+    });
+    r._phrases.forEach(p => { if (qn.indexOf(' ' + p + ' ') >= 0) s += 4; });
+    if (qn.indexOf(' ' + r._titleNorm + ' ') >= 0) s += 5;
+    if (r._tags.has(qn.trim())) s += 3;
+    if (s > 0) { if (lv !== 'all' && r.who.indexOf(lv) >= 0 && r.who.length < 3) s += 0.4; s += r.p * 0.1; }
+    return { r, s };
+  }).filter(x => x.s > 0).sort((a,b) => b.s - a.s);
+  return out;
+}
+
+const CARE_WORDS = /\b(suicid\w*|kill(ing)? myself|end(ing)? my life|want to die|wanna die|(do not|dont) want to live|hurt(ing)? myself|harm(ing)? myself|self harm|cut(ting)? myself|molest\w*|rape[ds]?|abus(e|ed|ing)|beats me|hits me|hitting me|mamatay|magpakamatay|magpatiwakal|(ayoko|ayaw ko) na (mabuhay|sa buhay)|ayoko nang mabuhay|gusto ko nang mamatay|sinasaktan|ginahasa)\b/;
+const THANKS = /^(thanks|thank you|thank you po|salamat|salamat po|ok thanks|okay thanks|ok|okay|got it)$/;
+const HELLO = /^(hi|hello|hey|good morning|good afternoon|good evening|kumusta|kamusta|kumusta po|magandang umaga|magandang hapon|magandang gabi|hi po|hello po)$/;
+
+const CHIPS = [
+  'I am new here', 'I want to learn', 'I need prayer', 'I need someone to talk to', 'I want to serve', 'Help me plan my week',
+];
+
+function reply(q){
+  const n = norm(q);
+  if (CARE_WORDS.test(n)) {
+    return { who:'bot', care:true, urgent:true, q,
+      text:'I am sorry you are going through this. You matter to God and to us, and you do not have to carry this alone.\n\nIf you are in danger right now, please get help from someone near you right away. Please tell a pastor or someone you trust today, too.',
+      ids:['soulclinic','prayer'] };
+  }
+  if (HELLO.test(n)) return { who:'bot', text:'Hello. What can I help you find today?', chips:CHIPS };
+  if (THANKS.test(n)) return { who:'bot', text:'You are welcome. Is there anything else you are looking for?' };
+  const ranked = rank(q), best = ranked[0];
+  if (best && best.s >= 2) {
+    const keep = ranked.filter(x => x.s >= Math.max(2, best.s * 0.55)).slice(0, 3).map(x => x.r.id);
+    return { who:'bot', ids:keep, q,
+      text: keep.length === 1 ? 'I think this is a good place to start.' : 'Here is what I would start with. The others may help too.' };
+  }
+  return { who:'bot', q, noMatch:true, chips:CHIPS,
+    text:'I could not find a good match for that. You could try a few different words, or tap a topic below. If you like, I can send your question to our team so a person can help you.' };
+}
+
+/* ---------- chat state ---------- */
+S.chat = []; S.lang = (function(){ try{ return localStorage.getItem('ask-rlcc.lang') || 'en-PH'; }catch(e){ return 'en-PH'; } })();
+S.admin = null;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+
+function startChat(){
+  if (S.chat.length) return;
+  S.chat.push({ who:'bot', chips:CHIPS,
+    text: `${greeting()}, ${first(S.data.member.name)}. What do you need today? You can type it, or tap the microphone and say it.` });
+}
+
+function who2(r){
+  if (r.who.length === 3) return '';
+  if (r.who.length === 1) return 'For leaders';
+  return 'For workers and leaders';
+}
+function rcard(r){
+  const w = who2(r);
+  return `<article class="rcard">
+    <div class="rtop"><span class="kind">${esc(r.kind)}</span>${w ? `<span class="who">${esc(w)}</span>` : ''}</div>
+    <h3>${esc(r.title)}</h3>
+    <p>${esc(r.desc)}</p>
+    ${r.url
+      ? `<a class="btn btn-primary btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener" data-act="open" data-id="${esc(r.id)}">Open ${IC.ext}</a>`
+      : `<span class="soon">Link coming soon. Please ask your leader.</span>`}
+  </article>`;
+}
+/* Local services to show when someone may be in crisis. Add your own here, for example:
+   { label:'Name of the service', lines:[ { text:'0912-345-6789', tel:'09123456789' } ] }
+   Leave the list empty to show no numbers. */
+const CARE_CONTACTS = [];
+function careBlock(){
+  if (!CARE_CONTACTS.length) return '';
+  return `<div class="careblock" role="note">${CARE_CONTACTS.map(c => `<p><strong>${esc(c.label)}</strong><br>${c.lines.map(l => `<a href="tel:${esc(l.tel)}">${esc(l.text)}</a>`).join(' · ')}</p>`).join('')}</div>`;
+}
+function msgHTML(m, i){
+  if (m.who === 'me') return `<div class="msg me"><p>${esc(m.text)}</p></div>`;
+  const paras = String(m.text||'').split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
+  const cards = (m.ids || []).map(id => BYID[id]).filter(Boolean).map(rcard).join('');
+  const chips = (m.chips || []).map(c => `<button type="button" class="chip" data-act="chip" data-v="${esc(c)}">${esc(c)}</button>`).join('');
+  let team = '';
+  if (m.care || m.noMatch) {
+    team = m.sent
+      ? `<p class="sentnote">Sent. Thank you. Someone from our team will see this.</p>`
+      : `<div class="teambox"><button type="button" class="btn btn-ghost btn-sm" data-act="sendteam" data-id="${i}">${m.care ? 'Ask a pastor to reach out to me' : 'Send my question to our team'}</button>
+          <span class="p-note">This sends your message and your name to our team.</span></div>`;
+  }
+  return `<div class="msg bot">${paras}${m.care ? careBlock() : ''}${cards ? `<div class="rlist">${cards}</div>` : ''}${team}${chips ? `<div class="chips">${chips}</div>` : ''}</div>`;
+}
+
+function askHTML(){
+  startChat();
+  return `<div class="thread" id="thread" aria-live="polite">${S.chat.map(msgHTML).join('')}</div>
+    <form class="composer" data-form="ask" autocomplete="off">
+      <div class="comp-in">
+        ${SR ? `<button type="button" class="micbtn ${listening?'live':''}" id="micBtn" data-act="mic" aria-label="${listening?'Stop listening':'Speak your question'}">${IC.mic}</button>` : ''}
+        <input id="askInput" name="q" maxlength="300" placeholder="${listening?'Listening…':'Type what you need'}" aria-label="What do you need?" enterkeyhint="send">
+        <button class="sendbtn" aria-label="Send">${IC.send}</button>
+      </div>
+      ${SR ? `<div class="langrow"><button type="button" class="link" data-act="lang">Speaking in: ${S.lang==='fil-PH'?'Filipino':'English'} (tap to change)</button></div>` : ''}
+    </form>`;
+}
+
+function scrollEnd(){
+  const t = document.getElementById('thread'); if (!t || !t.lastElementChild) return;
+  const el = t.lastElementChild;
+  el.scrollIntoView({ block: el.classList.contains('bot') ? 'start' : 'end', behavior:'smooth' });
+}
+function addMsg(m){
+  S.chat.push(m);
+  const t = document.getElementById('thread');
+  if (t) { t.insertAdjacentHTML('beforeend', msgHTML(m, S.chat.length - 1)); scrollEnd(); }
+}
+function ask(text){
+  text = String(text||'').trim().slice(0,300); if (!text) return;
+  const inp = document.getElementById('askInput'); if (inp) inp.value = '';
+  addMsg({ who:'me', text });
+  const r = reply(text);
+  setTimeout(() => addMsg(r), 300);
+}
+
+function updateMic(){
+  const b = document.getElementById('micBtn'), i = document.getElementById('askInput');
+  if (b) { b.classList.toggle('live', listening); b.setAttribute('aria-label', listening ? 'Stop listening' : 'Speak your question'); }
+  if (i) i.placeholder = listening ? 'Listening…' : 'Type what you need';
+}
+function toggleMic(){
+  if (!SR) return;
+  if (listening && rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = S.lang; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  let finalText = '';
+  rec.onresult = e => {
+    let t = '';
+    for (let k = 0; k < e.results.length; k++) t += e.results[k][0].transcript;
+    const inp = document.getElementById('askInput'); if (inp) inp.value = t;
+    if (e.results[e.results.length-1].isFinal) finalText = t;
+  };
+  rec.onerror = e => {
+    listening = false; updateMic();
+    toast(e.error === 'not-allowed' ? 'Please allow the microphone, then try again.' : 'Sorry, I could not hear that. Please try again.');
+  };
+  rec.onend = () => { listening = false; updateMic(); if (finalText) ask(finalText); };
+  try { rec.start(); listening = true; updateMic(); } catch(e) { listening = false; updateMic(); }
+}
+
+/* ---------- Browse ---------- */
+function browseHTML(){
+  const lv = level();
+  const pill = (k, label) => `<button type="button" class="chip ${lv===k?'on':''}" data-act="level" data-v="${k}" aria-pressed="${lv===k}">${label}</button>`;
+  const secs = CATS.map(c => {
+    const items = CATALOG.filter(r => r.cat === c.k && (lv === 'all' || r.who.indexOf(lv) >= 0));
+    return items.length ? `<section class="bsec"><h2>${esc(c.label)}</h2><div class="rlist">${items.map(rcard).join('')}</div></section>` : '';
+  }).join('');
+  return `<h1 class="h1">Everything in one place</h1>
+    <p class="lead2">Courses, apps, and forms from RLCC. Choose who you are to see what fits you best.</p>
+    <div class="chips" style="margin:0 0 18px">${pill('all','Everyone')}${pill('member','Members')}${pill('worker','Workers')}${pill('leader','Leaders')}</div>
+    ${secs}
+    ${S.data.member.isAdmin ? adminHTML() : ''}`;
+}
+function adminHTML(){
+  const a = S.admin;
+  if (!a) return `<section class="bsec"><h2>For our team</h2><div class="card"><p class="hint" style="margin:0">Loading…</p></div></section>`;
+  const reqs = a.requests.length ? a.requests.map(q => `<li class="item req"><div><strong>${esc(q.name)}</strong>${q.urgent ? ' <span class="who urgent">Asked for someone to reach out</span>' : ''}<br><span class="p-note">${esc(q.sent.replace('T',' ').slice(0,16))} · ${esc(q.email)}</span><p style="margin:6px 0 0">${esc(q.text)}</p></div>
+      <div class="reqbtns"><a class="btn btn-ghost btn-sm" href="mailto:${esc(q.email)}">Email</a><button class="link" data-act="donereq" data-id="${esc(q.id)}">Mark done</button></div></li>`).join('')
+    : `<li class="empty" style="margin:0">No open questions right now.</li>`;
+  const ids = Object.keys(a.opens || {}).sort((x,y) => a.opens[y] - a.opens[x]).slice(0,6);
+  const top = ids.length ? `<ol class="toplist">${ids.map(id => `<li>${esc((BYID[id]||{title:id}).title)} <span class="p-note">· ${a.opens[id]} opens</span></li>`).join('')}</ol>` : `<p class="hint" style="margin:0">No opens recorded yet.</p>`;
+  return `<section class="bsec"><h2>For our team</h2>
+    <div class="card stack"><div><strong>Questions sent to the team</strong></div><ul class="list" style="margin:0">${reqs}</ul></div>
+    <div class="card stack" style="margin-top:14px"><div><strong>Most opened in the last 30 days</strong></div>${top}</div>
+  </section>`;
+}
+
+const WELCOME = {
+  kicker: 'Jesus invites us to ask, seek, and knock (Matthew 7:7-8).',
+  headline: 'Ask RLCC',
+  lead: 'Tell us what you need, by typing or by speaking. We will point you to the right course, app, or form at RLCC, so you can take your next step.',
+  points: [
+    'Type or speak in English or Filipino.',
+    'Find our courses, ministry tools, and forms in one place.',
+    'If we cannot find a match, you can send your question to our team.',
+  ],
+  approvalNote: 'Each request is reviewed. After approval, your passcode is emailed to you.',
+};
+const COURSE_BLURB = '';
+
+const APP_TABS = [
+  { k:'ask',    label:'Ask',    icon:IC.ask,    html:() => askHTML() },
+  { k:'browse', label:'Browse', icon:IC.browse, html:() => browseHTML() },
+];
+
+async function appClick(act, el){
+  const v = el.dataset.v, id = el.dataset.id;
+  if (act === 'chip') ask(v);
+  else if (act === 'mic') toggleMic();
+  else if (act === 'lang') { S.lang = S.lang === 'fil-PH' ? 'en-PH' : 'fil-PH'; try{ localStorage.setItem('ask-rlcc.lang', S.lang); }catch(e){} render(); }
+  else if (act === 'open') { call('opened', { id }); }
+  else if (act === 'level') { setLevel(v); render(); }
+  else if (act === 'sendteam') {
+    const m = S.chat[Number(id)]; if (!m) return;
+    el.disabled = true;
+    const r = await call('sendteam', { text: m.q || '', urgent: !!m.urgent });
+    if (r.ok) { m.sent = true; render(); setTimeout(scrollEnd, 50); }
+    else { el.disabled = false; toast(r.message || 'Could not send that. Please try again.'); }
+  }
+  else if (act === 'donereq') {
+    const r = await call('doneRequest', { id });
+    if (r.ok) { S.admin.requests = S.admin.requests.filter(q => q.id !== id); render(); } else toast(r.message || 'Could not update that.');
+  }
+}
+function appSubmit(f){
+  if (f.dataset.form === 'ask') { ask(f.elements.q.value); const i = document.getElementById('askInput'); if (i) i.focus(); }
+}
+function appChange(el){}
+async function appTabOpened(k){
+  if (k === 'browse' && S.data.member.isAdmin) {
+    const r = await call('requests', {});
+    if (r.ok) { S.admin = { requests:r.requests || [], opens:r.opens || {} }; if (S.tab === 'browse') render(); }
+  }
+}
+
+function appMockState(app){ return {}; }
+function appMock(b, app){
+  if (b.action === 'opened') return { ok:true };
+  if (b.action === 'sendteam') return { ok:true, message:'Thank you. Your message was sent to our team.' };
+  if (b.action === 'requests') return { ok:true, requests:[{ id:'r1', name:'Maria Santos', email:'maria@example.com', sent:'2026-12-05T09:30:00', text:'How do I start a Circle in my neighborhood?', urgent:false }], opens:{ circles:7, vision:5, prayer:3 } };
+  if (b.action === 'doneRequest') return { ok:true };
+}
+
+boot();
+</script>
+</body>
+</html>
